@@ -32,13 +32,28 @@ const ID_TO_EN: Record<string, string> = {
   "Malang, Jawa Timur": "Malang, East Java",
   "Sungai Bango & Kali Talang": "Bango River & Kali Talang",
   "Menginap & Menjelajah": "Stay & Explore",
+  "Selamat datang di D'Bango": "Welcome to D'Bango",
   "SELAMAT DATANG DI D'BANGO": "WELCOME TO D'BANGO",
+  "Di antara dua sungai,": "Between two rivers,",
+  "dekat dengan kota.": "close to the city.",
   "Di antara dua sungai, dekat dengan kota.":
     "Between two rivers, close to the city.",
   "Berada di antara Sungai Bango dan Kali Talang, D'Bango menawarkan suasana alam yang tenang, tak jauh dari pusat Kota Malang. Singgah di cottage atau dormitory, lalu kenali Malang dan Jawa Timur dari sini.":
     "Nestled between the Bango River and Kali Talang, D'Bango offers a serene natural atmosphere not far from downtown Malang. Stay in a cottage or dormitory, then explore Malang and East Java from here.",
   "Mengenal D'Bango": "Discover D'Bango",
   "Pilihan menginap": "Stay options",
+  "Dari kamar keluarga sampai dormitory untuk perjalanan bersama.":
+    "From family cottages to dormitories for group trips.",
+  "Lihat semua akomodasi": "View all accommodations",
+  "Jelajahi Malang dari tepi sungai.": "Explore Malang from the riverside.",
+  "Ikuti cerita aliran Sungai Bango, mampir ke kampung warga, atau berangkat lebih jauh ke lanskap Jawa Timur.":
+    "Follow the story of the Bango River, visit local villages, or venture further into East Java's landscapes.",
+  "Fasilitas di D'Bango": "Facilities at D'Bango",
+  "Restoran, kafe, pemancingan, dan kolam renang":
+    "Restaurant, café, fishing pond, and swimming pool",
+  "Sewa kendaraan": "Vehicle rental",
+  "Sepeda motor, sepeda, dan mobil": "Motorcycles, bicycles, and cars",
+  "Catatan dari Malang": "Notes from Malang",
   "Kamar & Pondok": "Rooms & Cottages",
   "Lihat semua": "View all",
   "Pesan Sekarang": "Book Now",
@@ -108,7 +123,8 @@ function translateText(original: string): string {
   const trimmed = original.trim();
   if (!trimmed) return original;
 
-  const exact = ID_TO_EN[trimmed];
+  const normalized = trimmed.replace(/[\u2018\u2019]/g, "'");
+  const exact = ID_TO_EN[normalized] ?? ID_TO_EN[trimmed];
   if (exact) {
     return original.replace(trimmed, exact);
   }
