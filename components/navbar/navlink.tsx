@@ -7,9 +7,28 @@ import { useEffect, useRef, useState } from "react";
 import { IoArrowForward, IoChevronDown, IoClose, IoMenu, IoPersonOutline } from "react-icons/io5";
 import { navigation } from "@/lib/site";
 import { cmsTextKey } from "@/lib/cms-keys";
+import { useLanguage } from "@/components/language-provider";
+
+const EN_LABELS: Record<string, string> = {
+  "Beranda": "Home",
+  "Tentang": "About",
+  "Kamar": "Rooms",
+  "Kamar & Pondok": "Rooms & Cottages",
+  "Fasilitas": "Facilities",
+  "Layanan": "Services",
+  "Jelajah": "Explore",
+  "Jurnal": "Journal",
+  "Kontak": "Contact",
+  "Lihat semua": "View all",
+};
 
 export default function Navlink({ translations }: { translations: Record<string, string> }) {
-  const text = (value: string) => translations[cmsTextKey(value)] ?? value;
+  const { lang, setLang, t } = useLanguage();
+  const text = (value: string) => {
+    const base = translations[cmsTextKey(value)] ?? value;
+    if (lang === "en") return EN_LABELS[base] ?? base;
+    return base;
+  };
   const [mobileOpen, setMobileOpen] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const { data: session } = useSession();
@@ -84,24 +103,67 @@ export default function Navlink({ translations }: { translations: Record<string,
                   activeTrigger.current = event.currentTarget;
                   setOpen(open === "account" ? null : "account");
                 }}>
-                <IoPersonOutline aria-hidden /> <span className="nav-account-label">Akun</span> <IoChevronDown aria-hidden />
+                <IoPersonOutline aria-hidden /> <span className="nav-account-label">{t("Akun", "Account")}</span> <IoChevronDown aria-hidden />
               </button>
               <ul id="nav-account" className="nav-submenu nav-submenu-end" hidden={open !== "account"}>
-                <li><Link href="/myreservation" onClick={closeMenus}>Reservasi Saya</Link></li>
+                <li><Link href="/myreservation" onClick={closeMenus}>{t("Reservasi Saya", "My Reservation")}</Link></li>
                 {session.user.role === "admin" && (
                   <>
                     <li><Link href="/admin/dashboard" onClick={closeMenus}>Dashboard</Link></li>
-                    <li><Link href="/admin/room" onClick={closeMenus}>Kelola Kamar</Link></li>
+                    <li><Link href="/admin/room" onClick={closeMenus}>{t("Kelola Kamar", "Manage Rooms")}</Link></li>
                   </>
                 )}
-                <li><button type="button" onClick={() => signOut({ redirectTo: "/" })}>Keluar</button></li>
+                <li><button type="button" onClick={() => signOut({ redirectTo: "/" })}>{t("Keluar", "Sign Out")}</button></li>
               </ul>
             </li>
           )}
         </ul>
       </nav>
+      <div
+        role="group"
+        aria-label="Language switcher"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          border: "1px solid currentColor",
+          borderRadius: "4px",
+          padding: "2px",
+          gap: "2px",
+          fontSize: "12px",
+          fontWeight: 700,
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setLang("id")}
+          style={{
+            padding: "4px 8px",
+            borderRadius: "3px",
+            cursor: "pointer",
+            background: lang === "id" ? "var(--site-dark, #364225)" : "transparent",
+            color: lang === "id" ? "#fff" : "inherit",
+            border: "none",
+          }}
+        >
+          ID
+        </button>
+        <button
+          type="button"
+          onClick={() => setLang("en")}
+          style={{
+            padding: "4px 8px",
+            borderRadius: "3px",
+            cursor: "pointer",
+            background: lang === "en" ? "var(--site-dark, #364225)" : "transparent",
+            color: lang === "en" ? "#fff" : "inherit",
+            border: "none",
+          }}
+        >
+          EN
+        </button>
+      </div>
       <Link href="/admin/login" className="button button-primary header-cta" onClick={closeMenus}>
-        Login <IoArrowForward aria-hidden />
+        {t("Login", "Sign In")} <IoArrowForward aria-hidden />
       </Link>
       <button type="button" ref={mobileToggle} className="mobile-toggle"
         aria-label={mobileOpen ? "Tutup menu" : "Buka menu"} aria-controls="site-navigation" aria-expanded={mobileOpen}

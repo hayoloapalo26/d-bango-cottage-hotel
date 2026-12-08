@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar/navbar";
 import Footer from "@/components/footer";
 import { SessionProvider } from "next-auth/react";
 import { auth } from "@/auth";
+import { LanguageProvider } from "@/components/language-provider";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -35,9 +36,11 @@ export default async function RootLayout({
       <body className="antialiased" style={style}>
         <a className="skip-link" href="#main-content">Lewati ke konten</a>
         <SessionProvider session={session}>
-          <Navbar />
-          <main id="main-content">{children}</main>
-          <Footer />
+          <LanguageProvider>
+            <Navbar />
+            <main id="main-content">{children}</main>
+            <Footer />
+          </LanguageProvider>
         </SessionProvider>
       </body>
     </html>
