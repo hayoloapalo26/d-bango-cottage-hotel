@@ -12,6 +12,7 @@ import { useLanguage } from "@/components/language-provider";
 const EN_LABELS: Record<string, string> = {
   "Beranda": "Home",
   "Tentang": "About",
+  "Menginap": "Stay",
   "Kamar": "Rooms",
   "Kamar & Pondok": "Rooms & Cottages",
   "Fasilitas": "Facilities",
@@ -22,12 +23,25 @@ const EN_LABELS: Record<string, string> = {
   "Lihat semua": "View all",
 };
 
+const ID_LABELS: Record<string, string> = {
+  "Home": "Beranda",
+  "About": "Tentang",
+  "Stay": "Menginap",
+  "Rooms": "Kamar",
+  "Facilities": "Fasilitas",
+  "Services": "Layanan",
+  "Explore": "Jelajah",
+  "Journal": "Jurnal",
+  "Contact": "Kontak",
+  "View all": "Lihat semua",
+};
+
 export default function Navlink({ translations }: { translations: Record<string, string> }) {
   const { lang, setLang, t } = useLanguage();
   const text = (value: string) => {
     const base = translations[cmsTextKey(value)] ?? value;
     if (lang === "en") return EN_LABELS[base] ?? base;
-    return base;
+    return ID_LABELS[base] ?? base;
   };
   const [mobileOpen, setMobileOpen] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
