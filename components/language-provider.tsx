@@ -22,9 +22,8 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(
   undefined
 );
 
-// Comprehensive exact-match Indonesian -> English dictionary for D'Bango
+// Instant exact-match Indonesian -> English dictionary for core UI
 const ID_TO_EN: Record<string, string> = {
-  // Hero & Home
   "Jelajahi Akomodasi": "Explore Accommodations",
   "Lihat Program Wisata": "View Tour Programs",
   "Wisata susur sungai": "River tubing adventure",
@@ -54,27 +53,14 @@ const ID_TO_EN: Record<string, string> = {
   "Sewa kendaraan": "Vehicle rental",
   "Sepeda motor, sepeda, dan mobil": "Motorcycles, bicycles, and cars",
   "Catatan dari Malang": "Notes from Malang",
+  "Baca artikel": "Read article",
   "Kamar & Pondok": "Rooms & Cottages",
   "Lihat semua": "View all",
   "Pesan Sekarang": "Book Now",
   "Hubungi Kami": "Contact Us",
   "Lihat Detail": "View Detail",
-  "Kapasitas": "Capacity",
-  "orang": "guests",
-  "/malam": "/night",
-  "Mulai dari": "Starting from",
-
-  // Sections & Pages
-  "Tentang Kami": "About Us",
-  "Fasilitas Kami": "Our Facilities",
-  "Layanan Kami": "Our Services",
-  "Jelajah Malang": "Explore Malang",
-  "Jurnal & Cerita": "Journal & Stories",
   "Reservasi Saya": "My Reservation",
   "Kelola Kamar": "Manage Rooms",
-  "Belum Ada Kamar Tersedia": "No Rooms Available Yet",
-  "Kembali ke Beranda": "Back to Home",
-  "Kirim Pesan": "Send Message",
   "Masuk": "Sign In",
   "Keluar": "Sign Out",
   "Akun": "Account",
@@ -87,53 +73,21 @@ const ID_TO_EN: Record<string, string> = {
   "Jurnal": "Journal",
   "Kontak": "Contact",
   "Lewati ke konten": "Skip to content",
-
-  // Footer
-  "Tautan": "Links",
-  "Legal": "Legal",
-  "Syarat & Ketentuan": "Terms & Conditions",
-  "Metode Pembayaran": "Payment Method",
-  "Kebijakan Privasi": "Privacy Policy",
-  "Buletin": "Newsletter",
-  "Berlangganan": "Subscribe",
 };
 
-// Phrase-level replacements for longer or dynamic Indonesian sentences
-const PHRASE_REPLACEMENTS: Array<[RegExp, string]> = [
-  [/\bSelamat datang di\b/gi, "Welcome to"],
-  [/\bMenginap di\b/gi, "Stay at"],
-  [/\bJelajahi\b/gi, "Explore"],
-  [/\bLihat semua\b/gi, "View all"],
-  [/\bSelengkapnya\b/gi, "Read more"],
-  [/\bPesan Sekarang\b/gi, "Book Now"],
-  [/\bHubungi Kami\b/gi, "Contact Us"],
-  [/\bTentang Kami\b/gi, "About Us"],
-  [/\bFasilitas\b/gi, "Facilities"],
-  [/\bLayanan\b/gi, "Services"],
-  [/\bKamar\b/gi, "Rooms"],
-  [/\bSungai\b/gi, "River"],
-  [/\bMalang, Jawa Timur\b/gi, "Malang, East Java"],
-  [/\bJawa Timur\b/gi, "East Java"],
-  [/\bKota Malang\b/gi, "Malang City"],
-  [/\bmalam\b/gi, "night"],
-  [/\borang\b/gi, "guests"],
-];
+const translationCache = new Map<string, string>();
 
-function translateText(original: string): string {
-  const trimmed = original.trim();
-  if (!trimmed) return original;
+function normalizeKey(text: string): string {
+  return text.trim().replace(/[\u2018\u2019]/g, "'");
+}
 
-  const normalized = trimmed.replace(/[\u2018\u2019]/g, "'");
-  const exact = ID_TO_EN[normalized] ?? ID_TO_EN[trimmed];
-  if (exact) {
-    return original.replace(trimmed, exact);
-  }
-
-  let result = original;
-  for (const [pattern, replacement] of PHRASE_REPLACEMENTS) {
-    result = result.replace(pattern, replacement);
-  }
-  return result;
+function isSkippable(text: string): boolean {
+  const trimmed = text.trim();
+  if (!trimmed || trimmed.length < 2) return true;
+  // Skip pure numbers, currency, punctuation, or URLs
+  if (/^[\d\s.,:/\-+()%Rp$]+$/.test(trimmed)) return true;
+  if (/^https?:\/\//i.test(trimmed)) return true;
+  return false;
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -146,12 +100,22 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       setLangState(saved);
       document.documentElement.lang = saved;
     }
+    try {
+      const cached = window.sessionStorage.getItem("dbango-tr-cache");
+      if (cached) {
+        const entries = JSON.parse(cached) as Array<[string, string]>;
+        for (const [k, v] of entries) translationCache.set(k, v);
+      }
+    } catch {
+      // ignore storage errors
+    }
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    let cancelled = false;
 
-    const applyTranslation = (root: Node) => {
+    const collectTextNodes = (root: Node): Text[] => {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           const parent = node.parentElement;
@@ -161,11 +125,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
             tag === "SCRIPT" ||
             tag === "STYLE" ||
             tag === "NOSCRIPT" ||
+            tag === "TEXTAREA" ||
+            tag === "INPUT" ||
             parent.closest("[data-no-translate]")
           ) {
             return NodeFilter.FILTER_REJECT;
           }
-          if (!node.nodeValue || !node.nodeValue.trim()) {
+          if (!node.nodeValue || isSkippable(node.nodeValue)) {
             return NodeFilter.FILTER_REJECT;
           }
           return NodeFilter.FILTER_ACCEPT;
@@ -178,37 +144,101 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         nodes.push(current as Text);
         current = walker.nextNode();
       }
+      return nodes;
+    };
+
+    const translateNodes = async (root: Node) => {
+      const nodes = collectTextNodes(root);
+      const pendingNodes: Array<{ node: Text; trimmed: string; original: string }> = [];
+      const missingTexts = new Set<string>();
 
       for (const textNode of nodes) {
         if (!originalTextMap.current.has(textNode)) {
           originalTextMap.current.set(textNode, textNode.nodeValue || "");
         }
         const original = originalTextMap.current.get(textNode) || "";
-        const nextValue = lang === "en" ? translateText(original) : original;
-        if (textNode.nodeValue !== nextValue) {
-          textNode.nodeValue = nextValue;
+
+        if (lang === "id") {
+          if (textNode.nodeValue !== original) {
+            textNode.nodeValue = original;
+          }
+          continue;
         }
+
+        const trimmed = original.trim();
+        const normalized = normalizeKey(original);
+        const exact =
+          ID_TO_EN[normalized] ??
+          ID_TO_EN[trimmed] ??
+          translationCache.get(trimmed);
+
+        if (exact) {
+          const nextValue = original.replace(trimmed, exact);
+          if (textNode.nodeValue !== nextValue) {
+            textNode.nodeValue = nextValue;
+          }
+        } else {
+          pendingNodes.push({ node: textNode, trimmed, original });
+          missingTexts.add(trimmed);
+        }
+      }
+
+      if (lang !== "en" || missingTexts.size === 0) return;
+
+      const batch = Array.from(missingTexts);
+      for (let i = 0; i < batch.length; i += 40) {
+        if (cancelled) return;
+        const slice = batch.slice(i, i + 40);
+        try {
+          const res = await fetch("/api/translate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ texts: slice, target: "en" }),
+          });
+          if (!res.ok || cancelled) continue;
+          const data = (await res.json()) as { translations?: string[] };
+          const results = data.translations ?? [];
+          slice.forEach((src, idx) => {
+            const translated = results[idx];
+            if (translated && translated.trim()) {
+              translationCache.set(src, translated);
+            }
+          });
+        } catch {
+          // keep original text on network error
+        }
+      }
+
+      if (cancelled) return;
+
+      for (const { node, trimmed, original } of pendingNodes) {
+        const translated = translationCache.get(trimmed);
+        if (translated) {
+          const nextValue = original.replace(trimmed, translated);
+          if (node.nodeValue !== nextValue) {
+            node.nodeValue = nextValue;
+          }
+        }
+      }
+
+      try {
+        window.sessionStorage.setItem(
+          "dbango-tr-cache",
+          JSON.stringify(Array.from(translationCache.entries()).slice(-300))
+        );
+      } catch {
+        // ignore storage quota errors
       }
     };
 
-    applyTranslation(document.body);
+    void translateNodes(document.body);
 
     const observer = new MutationObserver((mutations) => {
       if (lang !== "en") return;
       for (const mutation of mutations) {
         for (const added of mutation.addedNodes) {
-          if (added.nodeType === Node.TEXT_NODE) {
-            const textNode = added as Text;
-            if (!originalTextMap.current.has(textNode)) {
-              originalTextMap.current.set(textNode, textNode.nodeValue || "");
-            }
-            const original = originalTextMap.current.get(textNode) || "";
-            const nextValue = translateText(original);
-            if (textNode.nodeValue !== nextValue) {
-              textNode.nodeValue = nextValue;
-            }
-          } else if (added.nodeType === Node.ELEMENT_NODE) {
-            applyTranslation(added);
+          if (added.nodeType === Node.ELEMENT_NODE) {
+            void translateNodes(added);
           }
         }
       }
@@ -219,7 +249,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       subtree: true,
     });
 
-    return () => observer.disconnect();
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   }, [lang]);
 
   const setLang = (next: Language) => {
