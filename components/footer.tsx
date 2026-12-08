@@ -31,6 +31,9 @@ export default function Footer() {
       </div>
       <div className="site-container footer-bottom">
         <span>© {new Date().getFullYear()} <CmsText value={"D’Bango River Cottage & Dorm"} /></span>
+        <span data-no-translate style={{ fontSize: "12px", opacity: 0.78, letterSpacing: "0.02em" }}>
+          Developed by <strong>M2HA Technology Solution</strong>
+        </span>
         <Link href="/booking"><CmsText value={"Book Now"} /> <IoArrowForward aria-hidden /></Link>
       </div>
     </footer>
