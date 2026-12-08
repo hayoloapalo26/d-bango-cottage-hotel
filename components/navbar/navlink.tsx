@@ -1,0 +1,116 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
+import { useEffect, useRef, useState } from "react";
+import { IoArrowForward, IoChevronDown, IoClose, IoMenu, IoPersonOutline } from "react-icons/io5";
+import { navigation } from "@/lib/site";
+import { cmsTextKey } from "@/lib/cms-keys";
+
+export default function Navlink({ translations }: { translations: Record<string, string> }) {
+  const text = (value: string) => translations[cmsTextKey(value)] ?? value;
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+  const { data: session } = useSession();
+  const pathname = usePathname();
+  const panel = useRef<HTMLElement>(null);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
+  const activeTrigger = useRef<HTMLButtonElement>(null);
+
+  function closeMenus() {
+    setOpen(null);
+    setMobileOpen(false);
+  }
+
+  useEffect(() => {
+    function onPointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !panel.current?.contains(event.target) &&
+          !mobileToggle.current?.contains(event.target)) {
+        closeMenus();
+      }
+    }
+    function onEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (open) {
+        setOpen(null);
+        activeTrigger.current?.focus();
+      } else if (mobileOpen) {
+        setMobileOpen(false);
+        mobileToggle.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onEscape);
+    };
+  }, [open, mobileOpen]);
+
+  return (
+    <>
+      <nav id="site-navigation" ref={panel} aria-label="Navigasi utama" className="site-nav" data-mobile-open={mobileOpen}>
+        <ul className="nav-items">
+          {navigation.map(({ label, href, items }) => {
+            const expanded = open === href;
+            const active = pathname === href || pathname.startsWith(`${href}/`);
+            const submenuId = `nav-${label.toLowerCase()}`;
+            return (
+              <li key={href} className="nav-item">
+                <button type="button" className="nav-trigger" aria-expanded={expanded} aria-controls={submenuId}
+                  data-active={active}
+                  onClick={(event) => {
+                    activeTrigger.current = event.currentTarget;
+                    setOpen(expanded ? null : href);
+                  }}>
+                  {text(label)} <IoChevronDown aria-hidden />
+                </button>
+                <ul id={submenuId} className="nav-submenu" hidden={!expanded}>
+                  <li><Link href={href} onClick={closeMenus} aria-current={pathname === href ? "page" : undefined}>{text("Lihat semua")} <IoArrowForward aria-hidden /></Link></li>
+                  {items.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} onClick={closeMenus} aria-current={pathname === item.href ? "page" : undefined}>{text(item.label)}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+          {session?.user && (
+            <li className="nav-item">
+              <button type="button" className="nav-trigger" aria-label="Akun" aria-expanded={open === "account"} aria-controls="nav-account"
+                onClick={(event) => {
+                  activeTrigger.current = event.currentTarget;
+                  setOpen(open === "account" ? null : "account");
+                }}>
+                <IoPersonOutline aria-hidden /> <span className="nav-account-label">Akun</span> <IoChevronDown aria-hidden />
+              </button>
+              <ul id="nav-account" className="nav-submenu nav-submenu-end" hidden={open !== "account"}>
+                <li><Link href="/myreservation" onClick={closeMenus}>Reservasi Saya</Link></li>
+                {session.user.role === "admin" && (
+                  <>
+                    <li><Link href="/admin/dashboard" onClick={closeMenus}>Dashboard</Link></li>
+                    <li><Link href="/admin/room" onClick={closeMenus}>Kelola Kamar</Link></li>
+                  </>
+                )}
+                <li><button type="button" onClick={() => signOut({ redirectTo: "/" })}>Keluar</button></li>
+              </ul>
+            </li>
+          )}
+        </ul>
+      </nav>
+      <Link href="/admin/login" className="button button-primary header-cta" onClick={closeMenus}>
+        Login <IoArrowForward aria-hidden />
+      </Link>
+      <button type="button" ref={mobileToggle} className="mobile-toggle"
+        aria-label={mobileOpen ? "Tutup menu" : "Buka menu"} aria-controls="site-navigation" aria-expanded={mobileOpen}
+        onClick={() => {
+          setMobileOpen(!mobileOpen);
+          setOpen(null);
+        }}>
+        {mobileOpen ? <IoClose aria-hidden /> : <IoMenu aria-hidden />}
+      </button>
+    </>
+  );
+}

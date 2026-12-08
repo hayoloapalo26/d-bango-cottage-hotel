@@ -1,0 +1,1286 @@
+{
+  "Beranda": [
+    {
+      "kind": "text",
+      "value": "Stay, Explore & Experience Malang."
+    },
+    {
+      "kind": "text",
+      "value": "Selamat datang di D’Bango"
+    },
+    {
+      "kind": "text",
+      "value": "Di antara dua sungai,"
+    },
+    {
+      "kind": "text",
+      "value": "dekat dengan kota."
+    },
+    {
+      "kind": "text",
+      "value": "Berada di antara Sungai Bango dan Kali Talang, D’Bango menawarkan suasana alam yang tenang, tak jauh dari pusat Kota Malang. Singgah di cottage atau dormitory, lalu kenali Malang dan Jawa Timur dari sini."
+    },
+    {
+      "kind": "text",
+      "value": "Mengenal D’Bango"
+    },
+    {
+      "kind": "text",
+      "value": "Stay"
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan menginap"
+    },
+    {
+      "kind": "text",
+      "value": "Dari kamar keluarga sampai dormitory untuk perjalanan bersama."
+    },
+    {
+      "kind": "text",
+      "value": "Lihat semua akomodasi"
+    },
+    {
+      "kind": "text",
+      "value": "Explore"
+    },
+    {
+      "kind": "text",
+      "value": "Jelajahi Malang dari tepi sungai."
+    },
+    {
+      "kind": "text",
+      "value": "Ikuti cerita aliran Sungai Bango, mampir ke kampung warga, atau berangkat lebih jauh ke lanskap Jawa Timur."
+    },
+    {
+      "kind": "text",
+      "value": "Lihat Program Wisata"
+    },
+    {
+      "kind": "text",
+      "value": "Fasilitas di D’Bango"
+    },
+    {
+      "kind": "text",
+      "value": "Restoran, kafe, pemancingan, dan kolam renang"
+    },
+    {
+      "kind": "text",
+      "value": "Sewa kendaraan"
+    },
+    {
+      "kind": "text",
+      "value": "Sepeda motor, sepeda, dan mobil"
+    },
+    {
+      "kind": "text",
+      "value": "Journal"
+    },
+    {
+      "kind": "text",
+      "value": "Catatan dari Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Cerita kota, sungai, dan keseharian warga untuk menemani perjalanan Anda."
+    },
+    {
+      "kind": "text",
+      "value": "Jelajahi journal"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/cottage-riverside.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi deretan cottage kayu di tengah pepohonan"
+    },
+    {
+      "kind": "text",
+      "value": "Cottage & Dorm"
+    },
+    {
+      "kind": "text",
+      "value": "Malang, East Java"
+    },
+    {
+      "kind": "text",
+      "value": "A riverside destination for accommodation, nature exploration and local experiences."
+    },
+    {
+      "kind": "text",
+      "value": "Jelajahi Akomodasi"
+    },
+    {
+      "kind": "text",
+      "value": "Foto ilustrasi"
+    },
+    {
+      "kind": "text",
+      "value": "Malang, Jawa Timur"
+    },
+    {
+      "kind": "text",
+      "value": "Sungai Bango & Kali Talang"
+    },
+    {
+      "kind": "text",
+      "value": "Menginap & Menjelajah"
+    }
+  ],
+  "Merek dan navigasi": [
+    {
+      "kind": "image",
+      "value": "/dbango/logo.webp"
+    },
+    {
+      "kind": "text",
+      "value": "D’Bango River"
+    },
+    {
+      "kind": "text",
+      "value": "COTTAGE & DORM"
+    },
+    {
+      "kind": "text",
+      "value": "Tempat singgah di antara Sungai Bango dan Kali Talang untuk menginap dan mengenal Malang lebih dekat."
+    },
+    {
+      "kind": "text",
+      "value": "Jelajahi D’Bango"
+    },
+    {
+      "kind": "text",
+      "value": "Rencanakan kunjungan"
+    },
+    {
+      "kind": "text",
+      "value": "Malang, Jawa Timur"
+    },
+    {
+      "kind": "text",
+      "value": "Kontak & Lokasi"
+    },
+    {
+      "kind": "text",
+      "value": "Masuk ke akun"
+    },
+    {
+      "kind": "text",
+      "value": "D’Bango River Cottage & Dorm"
+    },
+    {
+      "kind": "text",
+      "value": "Book Now"
+    },
+    {
+      "kind": "text",
+      "value": "About"
+    },
+    {
+      "kind": "text",
+      "value": "Our Story"
+    },
+    {
+      "kind": "text",
+      "value": "Location"
+    },
+    {
+      "kind": "text",
+      "value": "Concept"
+    },
+    {
+      "kind": "text",
+      "value": "Stay"
+    },
+    {
+      "kind": "text",
+      "value": "Facilities"
+    },
+    {
+      "kind": "text",
+      "value": "Explore"
+    },
+    {
+      "kind": "text",
+      "value": "Services"
+    },
+    {
+      "kind": "text",
+      "value": "Journal"
+    }
+  ],
+  "Tentang": [
+    {
+      "kind": "text",
+      "value": "Mengenal D’Bango"
+    },
+    {
+      "kind": "text",
+      "value": "Penginapan di lingkungan alam, tak jauh dari pusat Kota Malang."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/cottage-garden.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi cottage dengan taman dan pepohonan"
+    },
+    {
+      "kind": "text",
+      "value": "Our Story"
+    },
+    {
+      "kind": "text",
+      "value": "D’Bango River Cottage & Dorm adalah tempat singgah bagi keluarga, pasangan, backpacker, dan rombongan yang ingin menikmati suasana alam sambil tetap dekat dengan kehidupan Kota Malang."
+    },
+    {
+      "kind": "text",
+      "value": "Location"
+    },
+    {
+      "kind": "text",
+      "value": "Di antara Sungai Bango dan Kali Talang, D’Bango berada di lingkungan yang asri dan tenang. Dari penginapan, Anda dapat merencanakan perjalanan ke pusat kota serta destinasi lain di Malang dan Jawa Timur."
+    },
+    {
+      "kind": "text",
+      "value": "Kontak & Lokasi"
+    },
+    {
+      "kind": "text",
+      "value": "Concept"
+    },
+    {
+      "kind": "text",
+      "value": "Cottage, kamar privat, dan dormitory memberi pilihan sesuai cara Anda bepergian. Gunakan waktu untuk bersantai di lokasi atau mengenal Malang lewat program susur sungai, perjalanan kota, dan perjumpaan dengan warga."
+    },
+    {
+      "kind": "text",
+      "value": "Lihat pilihan menginap"
+    }
+  ],
+  "Akomodasi": [
+    {
+      "kind": "text",
+      "value": "Kamar lainnya"
+    },
+    {
+      "kind": "text",
+      "value": "Accommodation"
+    },
+    {
+      "kind": "text",
+      "value": "Pilih ruang yang sesuai untuk liburan keluarga, perjalanan solo, atau kunjungan bersama rombongan."
+    },
+    {
+      "kind": "text",
+      "value": "Detail Kamar"
+    },
+    {
+      "kind": "text",
+      "value": "Detail kamar sedang tidak dapat dimuat. Silakan coba lagi nanti."
+    },
+    {
+      "kind": "text",
+      "value": "Informasi kamar"
+    },
+    {
+      "kind": "text",
+      "value": "Kapasitas"
+    },
+    {
+      "kind": "text",
+      "value": "Akan ditampilkan saat detail kamar tersedia."
+    },
+    {
+      "kind": "text",
+      "value": "Fasilitas kamar"
+    },
+    {
+      "kind": "text",
+      "value": "Akan diperbarui untuk setiap kamar."
+    },
+    {
+      "kind": "text",
+      "value": "Harga"
+    },
+    {
+      "kind": "text",
+      "value": "Tarif per malam akan diperbarui."
+    },
+    {
+      "kind": "text",
+      "value": "Ketersediaan"
+    },
+    {
+      "kind": "text",
+      "value": "Tanya Pemesanan"
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan kamar"
+    },
+    {
+      "kind": "text",
+      "value": "Pilih kamar untuk melihat fasilitas dan mengecek tanggal menginap."
+    }
+  ],
+  "Katalog": [
+    {
+      "kind": "text",
+      "value": "Family Room"
+    },
+    {
+      "kind": "text",
+      "value": "Ruang bersama untuk keluarga yang ingin beristirahat dan menjelajahi Malang."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/family-room.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi kamar keluarga dengan dua tempat tidur"
+    },
+    {
+      "kind": "text",
+      "value": "Private Room"
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan menginap yang lebih privat untuk tamu solo atau pasangan."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/private-room.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi kamar privat dengan tempat tidur ganda"
+    },
+    {
+      "kind": "text",
+      "value": "Dormitory"
+    },
+    {
+      "kind": "text",
+      "value": "Akomodasi bersama untuk backpacker dan rombongan yang datang ke Malang."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/dormitory.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi kamar asrama dengan tempat tidur bertingkat"
+    },
+    {
+      "kind": "text",
+      "value": "Restaurant"
+    },
+    {
+      "kind": "text",
+      "value": "Tempat menikmati makanan dan minuman selama menginap atau setelah menjelajahi Malang."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/restaurant.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi restoran terbuka di antara pepohonan"
+    },
+    {
+      "kind": "text",
+      "value": "Layanan"
+    },
+    {
+      "kind": "text",
+      "value": "Makanan dan minuman"
+    },
+    {
+      "kind": "text",
+      "value": "Menu"
+    },
+    {
+      "kind": "text",
+      "value": "Informasi menu akan diperbarui."
+    },
+    {
+      "kind": "text",
+      "value": "Jam operasional"
+    },
+    {
+      "kind": "text",
+      "value": "Jadwal akan diperbarui."
+    },
+    {
+      "kind": "text",
+      "value": "Cafe"
+    },
+    {
+      "kind": "text",
+      "value": "Ruang santai untuk menikmati minuman, berbincang, atau beristirahat sejenak."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/cafe.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi meja kayu di kafe terbuka"
+    },
+    {
+      "kind": "text",
+      "value": "Minuman dan tempat bersantai"
+    },
+    {
+      "kind": "text",
+      "value": "Fishing Pond"
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan kegiatan santai di area pemancingan untuk mengisi waktu di D’Bango."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/fishing-pond.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi pengunjung memancing di tepi kolam"
+    },
+    {
+      "kind": "text",
+      "value": "Area pemancingan"
+    },
+    {
+      "kind": "text",
+      "value": "Peralatan"
+    },
+    {
+      "kind": "text",
+      "value": "Informasi peralatan dan ketentuan akan diperbarui."
+    },
+    {
+      "kind": "text",
+      "value": "Swimming Pool"
+    },
+    {
+      "kind": "text",
+      "value": "Fasilitas kolam renang untuk meluangkan waktu di sela kegiatan menginap."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/swimming-pool.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi kolam renang terbuka dengan pepohonan di sekelilingnya"
+    },
+    {
+      "kind": "text",
+      "value": "Kolam renang"
+    },
+    {
+      "kind": "text",
+      "value": "Akses"
+    },
+    {
+      "kind": "text",
+      "value": "Informasi akses dan ketentuan kolam akan diperbarui."
+    },
+    {
+      "kind": "text",
+      "value": "River Heritage Tour"
+    },
+    {
+      "kind": "text",
+      "value": "River Heritage"
+    },
+    {
+      "kind": "text",
+      "value": "Susuri bentang sungai di sekitar D’Bango sambil mengenal sejarah kawasan dan kaitannya dengan kehidupan warga."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/river-heritage.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi susur sungai di antara pepohonan"
+    },
+    {
+      "kind": "text",
+      "value": "Mulai dengan pengenalan Sungai Bango dan Kali Talang."
+    },
+    {
+      "kind": "text",
+      "value": "Pilih susur sungai dengan berjalan kaki atau jelajahi kawasan dengan sepeda."
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan eksplorasi air mencakup perahu dan rakit botol plastik, sesuai kondisi sungai dan konfirmasi penyelenggara."
+    },
+    {
+      "kind": "text",
+      "value": "Durasi"
+    },
+    {
+      "kind": "text",
+      "value": "Menyesuaikan rute dan aktivitas."
+    },
+    {
+      "kind": "text",
+      "value": "Harga"
+    },
+    {
+      "kind": "text",
+      "value": "Tarif program akan diperbarui."
+    },
+    {
+      "kind": "text",
+      "value": "Fasilitas termasuk"
+    },
+    {
+      "kind": "text",
+      "value": "Pendamping, peralatan, dan cakupan layanan dikonfirmasi per keberangkatan."
+    },
+    {
+      "kind": "text",
+      "value": "East Java Adventure Tour"
+    },
+    {
+      "kind": "text",
+      "value": "East Java Adventure"
+    },
+    {
+      "kind": "text",
+      "value": "Jadikan Malang titik berangkat untuk perjalanan menuju Bromo, Tumpak Sewu, atau Ijen."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/bromo.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi perjalanan jip di kawasan Bromo"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/tumpak-sewu.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi perjalanan ke air terjun Tumpak Sewu"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/ijen.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi perjalanan ke Kawah Ijen"
+    },
+    {
+      "kind": "text",
+      "value": "Bromo Tour mencakup pilihan kunjungan ke kawasan gunung dan lautan pasir."
+    },
+    {
+      "kind": "text",
+      "value": "Tumpak Sewu Tour berfokus pada lanskap air terjun. Pilihan jalur mengikuti kondisi setempat."
+    },
+    {
+      "kind": "text",
+      "value": "Ijen Tour berfokus pada kawasan kawah. Keberangkatan mengikuti akses dan jadwal yang dikonfirmasi."
+    },
+    {
+      "kind": "text",
+      "value": "Menyesuaikan destinasi yang dipilih."
+    },
+    {
+      "kind": "text",
+      "value": "Transportasi, tiket masuk, dan pendamping dikonfirmasi per paket."
+    },
+    {
+      "kind": "text",
+      "value": "Social & Cultural Tour"
+    },
+    {
+      "kind": "text",
+      "value": "Social & Cultural"
+    },
+    {
+      "kind": "text",
+      "value": "Kenali Malang melalui perjumpaan dengan warga, cerita kampung, dan kegiatan budaya setempat."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/village-visit.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi perjumpaan pengunjung dan warga kampung"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/local-culture.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi kegiatan budaya bersama warga"
+    },
+    {
+      "kind": "text",
+      "value": "School Visit mencakup pilihan kunjungan ke TK, SD, SMP, atau SMA berdasarkan persetujuan sekolah."
+    },
+    {
+      "kind": "text",
+      "value": "Village Visit mengenalkan lingkungan kampung dan keseharian masyarakat sekitar."
+    },
+    {
+      "kind": "text",
+      "value": "Local Culture Experience memberi ruang untuk mengenal tradisi dan kegiatan lokal yang dijadwalkan bersama tuan rumah."
+    },
+    {
+      "kind": "text",
+      "value": "Menyesuaikan kegiatan dan jadwal tuan rumah."
+    },
+    {
+      "kind": "text",
+      "value": "Pendamping dan materi kegiatan dikonfirmasi setelah rencana kunjungan disepakati."
+    },
+    {
+      "kind": "text",
+      "value": "Malang City Tour"
+    },
+    {
+      "kind": "text",
+      "value": "Jelajahi cerita kota melalui kawasan heritage, kampung tematik, dan kuliner Malang."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/malang-city.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi suasana jalan di kawasan heritage Malang"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/jodipan.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi suasana Kampung Warna-Warni Jodipan"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/malang-night.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi suasana wisata kuliner malam"
+    },
+    {
+      "kind": "text",
+      "value": "Awali dari koridor Kayutangan Heritage untuk melihat jejak sejarah Kota Malang."
+    },
+    {
+      "kind": "text",
+      "value": "Masuk ke Kampung Heritage Kajoetangan dan lanjutkan ke Kampung Warna-Warni Jodipan."
+    },
+    {
+      "kind": "text",
+      "value": "Akhiri dengan singgah untuk mencicipi kuliner khas Malang."
+    },
+    {
+      "kind": "text",
+      "value": "Menyesuaikan rute dan waktu singgah."
+    },
+    {
+      "kind": "text",
+      "value": "Transportasi, tiket, dan konsumsi dikonfirmasi per paket."
+    },
+    {
+      "kind": "text",
+      "value": "Motorcycle Rental"
+    },
+    {
+      "kind": "text",
+      "value": "Motorcycle"
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan kendaraan untuk perjalanan singkat di dalam kota maupun rute sekitar Malang."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/motorcycle.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi sepeda motor di kawasan pertokoan"
+    },
+    {
+      "kind": "text",
+      "value": "Harga sewa"
+    },
+    {
+      "kind": "text",
+      "value": "Tarif akan diperbarui."
+    },
+    {
+      "kind": "text",
+      "value": "Menyesuaikan jadwal sewa yang disepakati."
+    },
+    {
+      "kind": "text",
+      "value": "Persyaratan"
+    },
+    {
+      "kind": "text",
+      "value": "Dokumen pengendara dan ketentuan sewa dikonfirmasi saat pemesanan."
+    },
+    {
+      "kind": "text",
+      "value": "Fasilitas tambahan"
+    },
+    {
+      "kind": "text",
+      "value": "Informasi helm dan perlengkapan dikonfirmasi saat pemesanan."
+    },
+    {
+      "kind": "text",
+      "value": "Bicycle Rental"
+    },
+    {
+      "kind": "text",
+      "value": "Bicycle"
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan untuk berkeliling santai dan menikmati lingkungan di sekitar D’Bango."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/bicycle.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi rombongan bersepeda di jalan kota"
+    },
+    {
+      "kind": "text",
+      "value": "Ukuran sepeda dan titik pengambilan dikonfirmasi saat pemesanan."
+    },
+    {
+      "kind": "text",
+      "value": "Car Rental"
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan perjalanan untuk keluarga atau rombongan dengan tujuan di dalam maupun luar kota."
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/car.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi mobil untuk perjalanan rombongan"
+    },
+    {
+      "kind": "text",
+      "value": "Menyesuaikan rute dan jadwal perjalanan."
+    },
+    {
+      "kind": "text",
+      "value": "Jumlah penumpang, rute, dan ketentuan sewa dikonfirmasi saat pemesanan."
+    },
+    {
+      "kind": "text",
+      "value": "Ketersediaan pengemudi dan layanan tambahan dikonfirmasi saat pemesanan."
+    },
+    {
+      "kind": "text",
+      "value": "Facilities"
+    },
+    {
+      "kind": "text",
+      "value": "Fasilitas untuk makan, bersantai, dan menikmati waktu di D’Bango."
+    },
+    {
+      "kind": "text",
+      "value": "Tours & Experiences"
+    },
+    {
+      "kind": "text",
+      "value": "Program untuk mengenal sungai, kampung, Kota Malang, dan lanskap Jawa Timur."
+    },
+    {
+      "kind": "text",
+      "value": "Transportation"
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan sewa kendaraan untuk menjelajahi Malang dan sekitarnya."
+    },
+    {
+      "kind": "text",
+      "value": "Gambaran itinerary"
+    },
+    {
+      "kind": "text",
+      "value": "Kontak & Lokasi"
+    }
+  ],
+  "Journal": [
+    {
+      "kind": "text",
+      "value": "History"
+    },
+    {
+      "kind": "text",
+      "value": "Malang History"
+    },
+    {
+      "kind": "text",
+      "value": "Jejak perkembangan kota dan cerita kawasan seperti Sawojajar."
+    },
+    {
+      "kind": "text",
+      "value": "River & Heritage"
+    },
+    {
+      "kind": "text",
+      "value": "Sungai Bango, Kali Talang, serta hubungan air dan kehidupan warga."
+    },
+    {
+      "kind": "text",
+      "value": "Destinations"
+    },
+    {
+      "kind": "text",
+      "value": "Explore Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Panduan mengenal kawasan heritage, kampung tematik, dan museum."
+    },
+    {
+      "kind": "text",
+      "value": "Culinary"
+    },
+    {
+      "kind": "text",
+      "value": "Taste of Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Cerita tentang bakso, rawon, orem-orem, dan kuliner khas kota."
+    },
+    {
+      "kind": "text",
+      "value": "Culture"
+    },
+    {
+      "kind": "text",
+      "value": "Culture & People"
+    },
+    {
+      "kind": "text",
+      "value": "Tradisi, kesenian, dan keseharian warga Malang."
+    },
+    {
+      "kind": "text",
+      "value": "Membaca jejak Kota Malang"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/malang-archive.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi foto hitam putih kawasan perkotaan"
+    },
+    {
+      "kind": "text",
+      "value": "Dari Tugu dan stasiun hingga Kayutangan, bangunan lama membantu kita melihat bagaimana Malang tumbuh."
+    },
+    {
+      "kind": "text",
+      "value": "Mulai dari pusat kota"
+    },
+    {
+      "kind": "text",
+      "value": "Berdiri di sekitar Tugu memberi cara sederhana untuk membaca pusat Malang. Di satu kawasan ada gedung Balai Kota dan stasiun. Berjalanlah di ruang publik di sekitarnya dan amati bagaimana taman, bangunan pemerintahan, dan simpul perjalanan saling terhubung."
+    },
+    {
+      "kind": "text",
+      "value": "Lanjutkan ke Kayutangan dan perhatikan bangunan di sepanjang koridor jalan, lalu bandingkan dengan rumah-rumah di gang kampung. Cara sebuah bangunan digunakan hari ini juga bagian dari ceritanya. Toko, kedai, dan rumah tinggal memperlihatkan bagaimana kawasan lama terus dipakai."
+    },
+    {
+      "kind": "text",
+      "value": "Dari pusat kota ke Sawojajar"
+    },
+    {
+      "kind": "text",
+      "value": "Untuk melihat sisi lain perkembangan Malang, lanjutkan pengamatan ke Sawojajar. Perhatikan bagaimana permukiman, jalan, dan ruang sehari-hari tersusun di kawasan tersebut. Gunakan peta dan arsip untuk membandingkan perubahan sebelum menarik kesimpulan tentang umur suatu jalan atau bangunan."
+    },
+    {
+      "kind": "text",
+      "value": "Sejarah Malang, Pemerintah Kota Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Dari sungai ke saluran irigasi"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/river-archive.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi foto hitam putih bangunan air dan aliran sungai"
+    },
+    {
+      "kind": "text",
+      "value": "Sungai Bango, Kali Talang, dan kawasan Kalisari membuka cara lain untuk mengenal bentang alam Malang."
+    },
+    {
+      "kind": "text",
+      "value": "Mengikuti jejak air"
+    },
+    {
+      "kind": "text",
+      "value": "Dari kawasan D’Bango, Sungai Bango dan Kali Talang menjadi titik awal untuk memperhatikan bagaimana air membentuk tepian kampung. Lihat perubahan vegetasi, bentuk tepi sungai, dan pertemuan jalur air dengan ruang yang dipakai warga."
+    },
+    {
+      "kind": "text",
+      "value": "Dalam kajian irigasi Kedungkandang, Kali Bango disebut ikut memasok air melalui saluran suplisi Kalisari. Hubungan itu memperlihatkan bagaimana satu aliran dapat berperan dalam jaringan yang lebih luas. Bendung Kalisari menjadi salah satu topik untuk ditelusuri lebih lanjut melalui peta dan arsip setempat."
+    },
+    {
+      "kind": "text",
+      "value": "Membaca fungsi bendung"
+    },
+    {
+      "kind": "text",
+      "value": "Saat melihat sebuah bendung dari jalur publik, coba perhatikan dari mana air datang dan ke mana saluran membawanya. Pertanyaan sederhana ini membantu menghubungkan bangunan air dengan kebutuhan lahan di sekitarnya. Untuk memahami perubahan dari waktu ke waktu, bandingkan arsip, peta, dan cerita warga."
+    },
+    {
+      "kind": "text",
+      "value": "Kajian alokasi air irigasi Kedungkandang, portal Garuda"
+    },
+    {
+      "kind": "text",
+      "value": "Sehari di Kayutangan dan Jodipan"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/jodipan.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi gang dan rumah berwarna-warni di Jodipan"
+    },
+    {
+      "kind": "text",
+      "value": "Susun perjalanan singkat dari koridor heritage ke permukiman warna-warni di tepian Brantas."
+    },
+    {
+      "kind": "text",
+      "value": "Pagi di Kayutangan"
+    },
+    {
+      "kind": "text",
+      "value": "Mulailah dari koridor Kayutangan, lalu sisihkan waktu untuk masuk ke Kampung Heritage Kajoetangan. Wajah kampung paling mudah dibaca dengan berjalan kaki. Amati fasad rumah dari jalur umum, mampir ke usaha warga, dan minta izin jika ingin mengambil foto dari dekat."
+    },
+    {
+      "kind": "text",
+      "value": "Lanjut ke Jodipan"
+    },
+    {
+      "kind": "text",
+      "value": "Di tepian Brantas, Kampung Warna-Warni Jodipan menawarkan pemandangan yang berbeda. Beri waktu untuk berjalan di gang dan melihat mural. Bila masih punya waktu, tambahkan kunjungan museum di Malang dan cek jam buka langsung sebelum berangkat."
+    },
+    {
+      "kind": "text",
+      "value": "Kampung Kayutangan, Pemerintah Kota Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Kampung Warna-Warni Jodipan, Pemerintah Kota Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Tiga mangkuk untuk mengenal Malang"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/bakso-malang.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi suasana warung bakso di Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Bakso, rawon, dan orem-orem memberi tiga alasan untuk menyisihkan waktu makan saat berkeliling."
+    },
+    {
+      "kind": "text",
+      "value": "Bakso dan rawon"
+    },
+    {
+      "kind": "text",
+      "value": "Mulai dari bakso Malang. Satu mangkuk bisa memadukan bakso, tahu, pangsit, atau gorengan, mengikuti pilihan tiap warung. Cicipi kuahnya sebelum menambahkan sambal dan perhatikan bagaimana gorengan mengubah tekstur setiap suapan."
+    },
+    {
+      "kind": "text",
+      "value": "Untuk makan berikutnya, cari rawon dengan kuah gelap dari kluwek. Rawon punya tempat dalam kuliner Jawa Timur dan mudah dijadikan pilihan makan siang saat berada di Malang. Tiap warung memiliki racikan dan pelengkapnya sendiri."
+    },
+    {
+      "kind": "text",
+      "value": "Sisakan ruang untuk orem-orem"
+    },
+    {
+      "kind": "text",
+      "value": "Orem-orem mempertemukan ketupat atau lontong dengan olahan tempe berkuah santan. Jika waktu terbatas, pilih warung yang searah dengan rute jalan kaki. Pasar dan gang kampung memberi kesempatan untuk mengenal jajanan lain di sela perjalanan."
+    },
+    {
+      "kind": "text",
+      "value": "Makanan khas Malang, Indonesia Travel"
+    },
+    {
+      "kind": "text",
+      "value": "Rawon, Indonesia Travel"
+    },
+    {
+      "kind": "text",
+      "value": "Orem-orem, Pemerintah Kota Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Berkunjung ke kampung yang hidup"
+    },
+    {
+      "kind": "image",
+      "value": "/dbango/malang-market.webp"
+    },
+    {
+      "kind": "text",
+      "value": "Ilustrasi aktivitas warga dan pengunjung di pasar"
+    },
+    {
+      "kind": "text",
+      "value": "Kenali Malang dari usaha kecil, kegiatan warga, dan cara menghargai ruang sehari-hari mereka."
+    },
+    {
+      "kind": "text",
+      "value": "Kenali keseharian tuan rumah"
+    },
+    {
+      "kind": "text",
+      "value": "Di Kayutangan, usaha rumahan memberi kesempatan untuk berjumpa dengan warga. Mampirlah untuk membeli kudapan atau minuman dan tanyakan ceritanya bila suasana memungkinkan. Kegiatan seperti pasar warga, pertunjukan, atau lokakarya bisa menjadi alasan untuk kembali di hari lain."
+    },
+    {
+      "kind": "text",
+      "value": "Datang dengan rasa ingin tahu"
+    },
+    {
+      "kind": "text",
+      "value": "Jika berkunjung bersama rombongan, sepakati waktu dan jumlah peserta dengan tuan rumah. Ikuti jalur yang ditunjukkan dan minta izin sebelum memotret orang. Untuk kunjungan sekolah, ikuti pengaturan pihak sekolah dan utamakan kenyamanan para murid."
+    },
+    {
+      "kind": "text",
+      "value": "Pasar Krempyeng Kajoetangan, Pemerintah Kota Malang"
+    },
+    {
+      "kind": "text",
+      "value": "Bacaan tentang sejarah Kota Malang, sungai, destinasi, kuliner, dan kehidupan masyarakat."
+    },
+    {
+      "kind": "text",
+      "value": "Journal"
+    },
+    {
+      "kind": "text",
+      "value": "Referensi bacaan"
+    },
+    {
+      "kind": "text",
+      "value": "Baca rubrik"
+    },
+    {
+      "kind": "text",
+      "value": "Semua artikel"
+    }
+  ],
+  "Kontak dan booking": [
+    {
+      "kind": "text",
+      "value": "Kontak & Lokasi"
+    },
+    {
+      "kind": "text",
+      "value": "Informasi kunjungan dan pemesanan di D’Bango River Cottage & Dorm."
+    },
+    {
+      "kind": "text",
+      "value": "Temukan D’Bango"
+    },
+    {
+      "kind": "text",
+      "value": "Di antara Sungai Bango dan Kali Talang, dekat pusat Kota Malang."
+    },
+    {
+      "kind": "text",
+      "value": "Lokasi"
+    },
+    {
+      "kind": "text",
+      "value": "WhatsApp"
+    },
+    {
+      "kind": "text",
+      "value": "Email"
+    },
+    {
+      "kind": "text",
+      "value": "Buka Peta"
+    },
+    {
+      "kind": "text",
+      "value": "Rencanakan kunjungan"
+    },
+    {
+      "kind": "text",
+      "value": "Nomor kontak dan email reservasi akan ditampilkan di halaman ini setelah tersedia."
+    },
+    {
+      "kind": "text",
+      "value": "Pilihan Pemesanan"
+    },
+    {
+      "kind": "text",
+      "value": "Book Now"
+    },
+    {
+      "kind": "text",
+      "value": "Akomodasi"
+    },
+    {
+      "kind": "text",
+      "value": "Pilih Family Room, Private Room, atau Dormitory."
+    },
+    {
+      "kind": "text",
+      "value": "Program wisata"
+    },
+    {
+      "kind": "text",
+      "value": "Pilih pengalaman sungai, budaya, kota, atau petualangan Jawa Timur."
+    },
+    {
+      "kind": "text",
+      "value": "Sewa kendaraan"
+    },
+    {
+      "kind": "text",
+      "value": "Pilih sepeda motor, sepeda, atau mobil."
+    },
+    {
+      "kind": "text",
+      "value": "Ubah jenis pemesanan"
+    },
+    {
+      "kind": "text",
+      "value": "Saluran pemesanan untuk pilihan ini akan tersedia setelah informasi kontak D’Bango ditambahkan."
+    }
+  ],
+  "Umum": [
+    {
+      "kind": "text",
+      "value": "Beranda"
+    },
+    {
+      "kind": "text",
+      "value": "Foto ilustrasi"
+    },
+    {
+      "kind": "text",
+      "value": "Halaman tidak ditemukan"
+    },
+    {
+      "kind": "text",
+      "value": "Kembali ke beranda untuk melihat akomodasi dan program D’Bango."
+    },
+    {
+      "kind": "text",
+      "value": "Kembali ke Beranda"
+    },
+    {
+      "kind": "image",
+      "value": "/logo.jpg"
+    },
+    {
+      "kind": "text",
+      "value": "D'Bango River Cottage & Dorm"
+    },
+    {
+      "kind": "text",
+      "value": "Masuk"
+    },
+    {
+      "kind": "text",
+      "value": "Masuk ke akun D'Bango Anda."
+    },
+    {
+      "kind": "text",
+      "value": "Akses akun akan tersedia setelah reservasi online diaktifkan."
+    },
+    {
+      "kind": "text",
+      "value": "Kembali ke pemesanan"
+    },
+    {
+      "kind": "text",
+      "value": "Lihat detail"
+    },
+    {
+      "kind": "text",
+      "value": "Booking Wisata"
+    },
+    {
+      "kind": "text",
+      "value": "Ajukan Sewa"
+    },
+    {
+      "kind": "text",
+      "value": "Informasi fasilitas"
+    },
+    {
+      "kind": "text",
+      "value": "Detail pemesanan"
+    },
+    {
+      "kind": "text",
+      "value": "Lihat semua"
+    },
+    {
+      "kind": "text",
+      "value": "Book Now"
+    },
+    {
+      "kind": "text",
+      "value": "Baca artikel"
+    },
+    {
+      "kind": "text",
+      "value": "Baca rubrik"
+    }
+  ]
+}
