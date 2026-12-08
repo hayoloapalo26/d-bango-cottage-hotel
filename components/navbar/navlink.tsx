@@ -34,6 +34,34 @@ const ID_LABELS: Record<string, string> = {
   "Journal": "Jurnal",
   "Contact": "Kontak",
   "View all": "Lihat semua",
+  // About submenu
+  "Our Story": "Kisah Kami",
+  "Location": "Lokasi",
+  "Concept": "Konsep",
+  // Stay submenu
+  "Family Room": "Kamar Keluarga",
+  "Private Room": "Kamar Privat",
+  "Dormitory": "Dormitori",
+  // Facilities submenu
+  "Restaurant": "Restoran",
+  "Cafe": "Kafe",
+  "Fishing Pond": "Kolam Pancing",
+  "Swimming Pool": "Kolam Renang",
+  // Explore submenu
+  "River Heritage": "Wisata Sungai",
+  "East Java Adventure": "Petualangan Jawa Timur",
+  "Social & Cultural": "Sosial & Budaya",
+  "Malang City Tour": "Tur Kota Malang",
+  // Services submenu
+  "Motorcycle": "Sepeda Motor",
+  "Bicycle": "Sepeda",
+  "Car Rental": "Sewa Mobil",
+  // Journal submenu
+  "History": "Sejarah",
+  "River & Heritage": "Sungai & Warisan",
+  "Destinations": "Destinasi",
+  "Culinary": "Kuliner",
+  "Culture": "Budaya",
 };
 
 export default function Navlink({ translations }: { translations: Record<string, string> }) {
