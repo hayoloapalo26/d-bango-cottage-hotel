@@ -464,3 +464,31 @@ body { background: var(--site-white); color: var(--site-ink); }
 .sound-bubble:hover {
   transform: scale(1.1) !important;
 }
+
+/* Uniform image aspect ratio across Journal, Stay, and Catalog cards */
+.card-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--site-tint, #f2f4ee);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.site-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.site-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
