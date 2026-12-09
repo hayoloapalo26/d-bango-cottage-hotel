@@ -147,12 +147,16 @@ export default function AmbientAudio() {
       }
     };
 
-    window.addEventListener("pointerdown", unlock, { passive: true });
-    window.addEventListener("keydown", unlock, { passive: true });
+    window.addEventListener("pointerdown", unlock, { passive: true, capture: true });
+    window.addEventListener("touchstart", unlock, { passive: true, capture: true });
+    window.addEventListener("click", unlock, { passive: true, capture: true });
+    window.addEventListener("keydown", unlock, { passive: true, capture: true });
 
     return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
+      window.removeEventListener("pointerdown", unlock, { capture: true });
+      window.removeEventListener("touchstart", unlock, { capture: true });
+      window.removeEventListener("click", unlock, { capture: true });
+      window.removeEventListener("keydown", unlock, { capture: true });
       if (timerRef.current !== null) window.clearInterval(timerRef.current);
       if (ctxRef.current) void ctxRef.current.close();
     };
