@@ -12,20 +12,14 @@ import { SUPPORTED_LANGUAGES, type Language, useLanguage } from "@/components/la
 function FlagIcon({ code }: { code: Language }) {
   switch (code) {
     case "id":
-      const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return (
+      return (
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden style={{ borderRadius: "2px", flexShrink: 0, boxShadow: "0 0 0 1px rgba(0,0,0,0.12)" }}>
           <rect width="20" height="7" fill="#CE1126" />
           <rect y="7" width="20" height="7" fill="#FFFFFF" />
         </svg>
       );
     case "en":
-      const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return (
+      return (
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden style={{ borderRadius: "2px", flexShrink: 0, boxShadow: "0 0 0 1px rgba(0,0,0,0.12)" }}>
           <rect width="20" height="14" fill="#012169" />
           <path d="M0 0L20 14M20 0L0 14" stroke="#FFFFFF" strokeWidth="2.4" />
@@ -35,10 +29,7 @@ function FlagIcon({ code }: { code: Language }) {
         </svg>
       );
     case "de":
-      const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return (
+      return (
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden style={{ borderRadius: "2px", flexShrink: 0, boxShadow: "0 0 0 1px rgba(0,0,0,0.12)" }}>
           <rect width="20" height="4.67" fill="#000000" />
           <rect y="4.67" width="20" height="4.67" fill="#DD0000" />
@@ -46,10 +37,7 @@ function FlagIcon({ code }: { code: Language }) {
         </svg>
       );
     case "nl":
-      const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return (
+      return (
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden style={{ borderRadius: "2px", flexShrink: 0, boxShadow: "0 0 0 1px rgba(0,0,0,0.12)" }}>
           <rect width="20" height="4.67" fill="#AE1C28" />
           <rect y="4.67" width="20" height="4.67" fill="#FFFFFF" />
@@ -57,30 +45,21 @@ function FlagIcon({ code }: { code: Language }) {
         </svg>
       );
     case "ja":
-      const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return (
+      return (
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden style={{ borderRadius: "2px", flexShrink: 0, boxShadow: "0 0 0 1px rgba(0,0,0,0.12)" }}>
           <rect width="20" height="14" fill="#FFFFFF" />
           <circle cx="10" cy="7" r="4" fill="#BC002D" />
         </svg>
       );
     case "zh-CN":
-      const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return (
+      return (
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden style={{ borderRadius: "2px", flexShrink: 0, boxShadow: "0 0 0 1px rgba(0,0,0,0.12)" }}>
           <rect width="20" height="14" fill="#DE2910" />
           <polygon points="4.5,2 5.1,3.8 7,3.8 5.5,4.9 6,6.7 4.5,5.6 3,6.7 3.5,4.9 2,3.8 3.9,3.8" fill="#FFDE00" />
         </svg>
       );
     case "fr":
-      const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return (
+      return (
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden style={{ borderRadius: "2px", flexShrink: 0, boxShadow: "0 0 0 1px rgba(0,0,0,0.12)" }}>
           <rect width="6.67" height="14" fill="#002395" />
           <rect x="6.67" width="6.67" height="14" fill="#FFFFFF" />
@@ -184,10 +163,7 @@ export default function Navlink({ translations }: { translations: Record<string,
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onEscape);
-    const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return () => {
+    return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onEscape);
     };
@@ -204,10 +180,7 @@ export default function Navlink({ translations }: { translations: Record<string,
             const expanded = open === href;
             const active = pathname === href || pathname.startsWith(`${href}/`);
             const submenuId = `nav-${label.toLowerCase()}`;
-            const [langOpen, setLangOpen] = useState(false);
-  const currentLang = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
-
-  return (
+            return (
               <li key={href} className="nav-item">
                 <button type="button" className="nav-trigger" aria-expanded={expanded} aria-controls={submenuId}
                   data-active={active}
