@@ -126,7 +126,7 @@ export default async function AdminJournalPage({
               >
                 <div className="flex gap-4 items-center">
                   <Image
-                    src={article.image}
+                    src={article.image.startsWith("/") || article.image.startsWith("http") ? article.image : `/dbango/${article.image}.webp`}
                     alt={article.imageAlt}
                     width={96}
                     height={68}

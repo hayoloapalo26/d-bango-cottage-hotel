@@ -11,6 +11,12 @@ interface CategoryInfo {
   readonly title: string;
 }
 
+function resolveArticleImage(image: string): string {
+  if (!image) return "/dbango/malang-city.webp";
+  if (image.startsWith("/") || image.startsWith("http")) return image;
+  return `/dbango/${image}.webp`;
+}
+
 export default function JournalSlideshow({
   articles,
   categories,
@@ -55,7 +61,7 @@ export default function JournalSlideshow({
             <article key={article.slug} className="content-card">
               <Link href={`/journal/${article.slug}`} className="card-media" style={{ position: "relative", display: "block", overflow: "hidden" }}>
                 <Image
-                  src={article.image}
+                  src={resolveArticleImage(article.image)}
                   alt={article.imageAlt}
                   width={640}
                   height={420}
