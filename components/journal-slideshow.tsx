@@ -26,25 +26,35 @@ export default function JournalSlideshow({
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [perView, setPerView] = useState(3);
   const total = articles.length;
 
   useEffect(() => {
-    if (paused || total <= 1) return;
+    const updatePerView = () => {
+      if (window.innerWidth < 640) setPerView(1);
+      else if (window.innerWidth < 1024) setPerView(2);
+      else setPerView(3);
+    };
+    updatePerView();
+    window.addEventListener("resize", updatePerView);
+    return () => window.removeEventListener("resize", updatePerView);
+  }, []);
+
+  const maxIndex = Math.max(0, total - perView);
+
+  useEffect(() => {
+    if (paused || total <= perView) return;
     const timer = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % total);
-    }, 5500);
+      setIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    }, 4500);
     return () => window.clearInterval(timer);
-  }, [paused, total]);
+  }, [paused, total, perView, maxIndex]);
 
   if (total === 0) return null;
 
-  const visibleCount = Math.min(3, total);
-  const visibleArticles = Array.from({ length: visibleCount }, (_, offset) => {
-    return articles[(index + offset) % total];
-  });
-
-  const prev = () => setIndex((i) => (i - 1 + total) % total);
-  const next = () => setIndex((i) => (i + 1) % total);
+  const prev = () => setIndex((i) => (i <= 0 ? maxIndex : i - 1));
+  const next = () => setIndex((i) => (i >= maxIndex ? 0 : i + 1));
+  const safeIndex = Math.min(index, maxIndex);
 
   return (
     <div
@@ -52,60 +62,81 @@ export default function JournalSlideshow({
       onMouseLeave={() => setPaused(false)}
       style={{ position: "relative" }}
     >
-      <div className="card-grid">
-        {visibleArticles.map((article) => {
-          const categoryTitle =
-            categories.find((c) => c.slug === article.category)?.title ??
-            article.category;
-          return (
-            <article key={article.slug} className="content-card">
-              <Link href={`/journal/${article.slug}`} className="card-media" style={{ position: "relative", display: "block", overflow: "hidden" }}>
-                <Image
-                  src={resolveArticleImage(article.image)}
-                  alt={article.imageAlt}
-                  width={640}
-                  height={420}
-                  className="w-full h-full object-cover"
-                />
-                {article.pinned && (
-                  <span
-                    style={{
-                      position: "absolute",
-                      top: "12px",
-                      left: "12px",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "4px",
-                      padding: "4px 10px",
-                      borderRadius: "999px",
-                      background: "#dac194",
-                      color: "#253a2f",
-                      fontSize: "11px",
-                      fontWeight: 700,
-                      letterSpacing: "0.04em",
-                      boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
-                    }}
-                  >
-                    <IoBookmark aria-hidden /> Unggulan
-                  </span>
-                )}
-              </Link>
-              <div className="card-body">
-                <p className="eyebrow">{categoryTitle}</p>
-                <h3>
-                  <Link href={`/journal/${article.slug}`}>{article.title}</Link>
-                </h3>
-                <p>{article.summary}</p>
-                <Link href={`/journal/${article.slug}`} className="text-link">
-                  Baca artikel <IoArrowForward aria-hidden />
+      <div style={{ overflow: "hidden", width: "100%" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "1.5rem",
+            transform: `translateX(calc(-${safeIndex} * (100% + 1.5rem) / ${perView}))`,
+            transition: "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)",
+            willChange: "transform",
+          }}
+        >
+          {articles.map((article) => {
+            const categoryTitle =
+              categories.find((c) => c.slug === article.category)?.title ??
+              article.category;
+            return (
+              <article
+                key={article.slug}
+                className="content-card"
+                style={{
+                  flex: `0 0 calc((100% - ${(perView - 1) * 1.5}rem) / ${perView})`,
+                  minWidth: 0,
+                }}
+              >
+                <Link
+                  href={`/journal/${article.slug}`}
+                  className="card-media"
+                  style={{ position: "relative", display: "block", overflow: "hidden" }}
+                >
+                  <Image
+                    src={resolveArticleImage(article.image)}
+                    alt={article.imageAlt}
+                    width={640}
+                    height={420}
+                    className="w-full h-full object-cover"
+                  />
+                  {article.pinned && (
+                    <span
+                      style={{
+                        position: "absolute",
+                        top: "12px",
+                        left: "12px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "4px",
+                        padding: "4px 10px",
+                        borderRadius: "999px",
+                        background: "#dac194",
+                        color: "#253a2f",
+                        fontSize: "11px",
+                        fontWeight: 700,
+                        letterSpacing: "0.04em",
+                        boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
+                      }}
+                    >
+                      <IoBookmark aria-hidden /> Unggulan
+                    </span>
+                  )}
                 </Link>
-              </div>
-            </article>
-          );
-        })}
+                <div className="card-body">
+                  <p className="eyebrow">{categoryTitle}</p>
+                  <h3>
+                    <Link href={`/journal/${article.slug}`}>{article.title}</Link>
+                  </h3>
+                  <p>{article.summary}</p>
+                  <Link href={`/journal/${article.slug}`} className="text-link">
+                    Baca artikel <IoArrowForward aria-hidden />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
 
-      {total > 1 && (
+      {maxIndex > 0 && (
         <div
           style={{
             display: "flex",
@@ -116,20 +147,20 @@ export default function JournalSlideshow({
           }}
         >
           <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
-            {articles.map((a, i) => (
+            {Array.from({ length: maxIndex + 1 }, (_, i) => (
               <button
-                key={a.slug}
+                key={i}
                 type="button"
-                aria-label={`Slide ${i + 1}: ${a.title}`}
+                aria-label={`Slide ${i + 1}`}
                 onClick={() => setIndex(i)}
                 style={{
-                  width: i === index ? "28px" : "10px",
+                  width: i === safeIndex ? "28px" : "10px",
                   height: "10px",
                   borderRadius: "999px",
                   border: "none",
                   cursor: "pointer",
                   transition: "all 0.25s ease",
-                  background: i === index ? "var(--site-dark, #253a2f)" : "#c5cec2",
+                  background: i === safeIndex ? "var(--site-dark, #253a2f)" : "#c5cec2",
                 }}
               />
             ))}
