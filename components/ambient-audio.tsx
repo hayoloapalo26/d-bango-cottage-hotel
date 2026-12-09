@@ -20,18 +20,21 @@ export default function AmbientAudio() {
     setPlaying(false);
   };
 
-  const startAudio = () => {
+  const startAudio = async () => {
     try {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext })
           .webkitAudioContext;
       const ctx = new AudioCtx();
+      if (ctx.state === "suspended") {
+        await ctx.resume();
+      }
       ctxRef.current = ctx;
 
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.001, ctx.currentTime);
-      master.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 2.0);
+      master.gain.exponentialRampToValueAtTime(0.45, ctx.currentTime + 1.5);
       master.connect(ctx.destination);
 
       // 1. Gentle riverside water flow (filtered noise + slow LFO)
@@ -113,14 +116,14 @@ export default function AmbientAudio() {
     <button
       type="button"
       data-no-translate
-      onClick={() => (playing ? stopAudio() : startAudio())}
+      onClick={() => void (playing ? stopAudio() : startAudio())}
       aria-label={playing ? "Matikan musik alam" : "Putar musik alam"}
       title={playing ? "Matikan suara alam" : "Putar suara alam & sungai"}
       style={{
         position: "fixed",
-        right: "20px",
-        bottom: "20px",
-        zIndex: 50,
+        right: "24px",
+        bottom: "84px",
+        zIndex: 60,
         display: "inline-flex",
         alignItems: "center",
         gap: "8px",
