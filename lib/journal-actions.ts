@@ -60,7 +60,7 @@ export async function createJournalArticle(formData: FormData) {
 
   const newArticle: JournalArticle = {
     slug,
-    category,
+    category: category as JournalArticle["category"],
     title,
     summary,
     image,
