@@ -6,6 +6,7 @@ import Footer from "@/components/footer";
 import { SessionProvider } from "next-auth/react";
 import { auth } from "@/auth";
 import { LanguageProvider } from "@/components/language-provider";
+import AmbientAudio from "@/components/ambient-audio";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,7 @@ export default async function RootLayout({
             <Navbar />
             <main id="main-content">{children}</main>
             <Footer />
+            <AmbientAudio />
           </LanguageProvider>
         </SessionProvider>
       </body>
