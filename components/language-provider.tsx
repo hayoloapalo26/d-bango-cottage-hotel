@@ -9,7 +9,23 @@ import {
   ReactNode,
 } from "react";
 
-export type Language = "id" | "en";
+export type Language = "id" | "en" | "de" | "nl" | "ja" | "zh-CN" | "fr";
+
+export const SUPPORTED_LANGUAGES: readonly {
+  code: Language;
+  label: string;
+  short: string;
+}[] = [
+  { code: "id", label: "Indonesia", short: "ID" },
+  { code: "en", label: "English", short: "EN" },
+  { code: "de", label: "Deutsch", short: "DE" },
+  { code: "nl", label: "Nederlands", short: "NL" },
+  { code: "ja", label: "日本語", short: "JP" },
+  { code: "zh-CN", label: "中文", short: "CN" },
+  { code: "fr", label: "Français", short: "FR" },
+];
+
+const VALID_LANGS = new Set<string>(SUPPORTED_LANGUAGES.map((l) => l.code));
 
 interface LanguageContextValue {
   lang: Language;
@@ -84,7 +100,6 @@ function normalizeKey(text: string): string {
 function isSkippable(text: string): boolean {
   const trimmed = text.trim();
   if (!trimmed || trimmed.length < 2) return true;
-  // Skip pure numbers, currency, punctuation, or URLs
   if (/^[\d\s.,:/\-+()%Rp$]+$/.test(trimmed)) return true;
   if (/^https?:\/\//i.test(trimmed)) return true;
   return false;
@@ -96,12 +111,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("dbango-lang");
-    if (saved === "id" || saved === "en") {
-      setLangState(saved);
+    if (saved && VALID_LANGS.has(saved)) {
+      setLangState(saved as Language);
       document.documentElement.lang = saved;
     }
     try {
-      const cached = window.sessionStorage.getItem("dbango-tr-cache");
+      const cached = window.sessionStorage.getItem("dbango-tr-cache-v2");
       if (cached) {
         const entries = JSON.parse(cached) as Array<[string, string]>;
         for (const [k, v] of entries) translationCache.set(k, v);
@@ -167,10 +182,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
         const trimmed = original.trim();
         const normalized = normalizeKey(original);
+        const cacheKey = `${lang}::${trimmed}`;
         const exact =
-          ID_TO_EN[normalized] ??
-          ID_TO_EN[trimmed] ??
-          translationCache.get(trimmed);
+          (lang === "en" ? ID_TO_EN[normalized] ?? ID_TO_EN[trimmed] : undefined) ??
+          translationCache.get(cacheKey);
 
         if (exact) {
           const nextValue = original.replace(trimmed, exact);
@@ -183,7 +198,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         }
       }
 
-      if (lang !== "en" || missingTexts.size === 0) return;
+      if (lang === "id" || missingTexts.size === 0) return;
 
       const batch = Array.from(missingTexts);
       for (let i = 0; i < batch.length; i += 40) {
@@ -193,7 +208,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           const res = await fetch("/api/translate", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ texts: slice, target: "en" }),
+            body: JSON.stringify({ texts: slice, target: lang }),
           });
           if (!res.ok || cancelled) continue;
           const data = (await res.json()) as { translations?: string[] };
@@ -201,7 +216,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           slice.forEach((src, idx) => {
             const translated = results[idx];
             if (translated && translated.trim()) {
-              translationCache.set(src, translated);
+              translationCache.set(`${lang}::${src}`, translated);
             }
           });
         } catch {
@@ -212,7 +227,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (cancelled) return;
 
       for (const { node, trimmed, original } of pendingNodes) {
-        const translated = translationCache.get(trimmed);
+        const translated = translationCache.get(`${lang}::${trimmed}`);
         if (translated) {
           const nextValue = original.replace(trimmed, translated);
           if (node.nodeValue !== nextValue) {
@@ -223,8 +238,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
       try {
         window.sessionStorage.setItem(
-          "dbango-tr-cache",
-          JSON.stringify(Array.from(translationCache.entries()).slice(-300))
+          "dbango-tr-cache-v2",
+          JSON.stringify(Array.from(translationCache.entries()).slice(-500))
         );
       } catch {
         // ignore storage quota errors
@@ -234,7 +249,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     void translateNodes(document.body);
 
     const observer = new MutationObserver((mutations) => {
-      if (lang !== "en") return;
+      if (lang === "id") return;
       for (const mutation of mutations) {
         for (const added of mutation.addedNodes) {
           if (added.nodeType === Node.ELEMENT_NODE) {

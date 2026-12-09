@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
-async function translateSingle(text: string, target: "en" | "id"): Promise<string> {
-  const source = target === "en" ? "id" : "en";
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${source}&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
+const ALLOWED_TARGETS = new Set(["id", "en", "de", "nl", "ja", "zh-CN", "fr"]);
+
+async function translateSingle(text: string, target: string): Promise<string> {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(target)}&dt=t&q=${encodeURIComponent(text)}`;
   const res = await fetch(url, { cache: "force-cache" });
   if (!res.ok) return text;
   const data = (await res.json()) as Array<Array<[string, ...unknown[]]>>;
@@ -13,9 +14,14 @@ async function translateSingle(text: string, target: "en" | "id"): Promise<strin
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as { texts?: unknown; target?: unknown };
-    const target = body.target === "id" ? "id" : "en";
+    const target =
+      typeof body.target === "string" && ALLOWED_TARGETS.has(body.target)
+        ? body.target
+        : "en";
     const texts = Array.isArray(body.texts)
-      ? body.texts.filter((item): item is string => typeof item === "string" && item.trim().length > 0).slice(0, 60)
+      ? body.texts
+          .filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+          .slice(0, 60)
       : [];
 
     if (texts.length === 0) {
