@@ -4,11 +4,13 @@ import { IoArrowForward, IoBicycleOutline, IoRestaurantOutline, IoWaterOutline }
 import Hero from "@/components/hero";
 import { ContentCard, SitePhoto } from "@/components/site-content";
 import { explore, stay } from "@/lib/catalog";
-import { journalArticles, journalCategories } from "@/lib/journal";
+import { journalCategories } from "@/lib/journal";
+import { getAllJournalArticles } from "@/lib/journal-store";
+import JournalSlideshow from "@/components/journal-slideshow";
 
-export default function Home() {
+export default async function Home() {
   const riverTour = explore[0];
-  const selectedArticles = journalArticles.filter(({ category }) => ["history", "river-heritage", "culinary"].includes(category));
+  const allArticles = await getAllJournalArticles();
 
   return (
     <>
@@ -62,9 +64,7 @@ export default function Home() {
             </div>
             <Link href="/journal" className="text-link"><CmsText value={"Jelajahi journal"} /> <IoArrowForward aria-hidden /></Link>
           </div>
-          <div className="card-grid">
-            {selectedArticles.map((article) => <ContentCard key={article.slug} {...article} href={`/journal/${article.slug}`} label={journalCategories.find(({ slug }) => slug === article.category)?.title} action="Baca artikel" />)}
-          </div>
+          <JournalSlideshow articles={allArticles} categories={journalCategories} />
         </div>
       </section>
     </>

@@ -36,6 +36,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <div><p className="eyebrow">Admin D’Bango</p><h1 className="text-4xl font-semibold">Editor website</h1><p>Pilih bagian dan simpan perubahannya untuk menayangkannya di website.</p></div>
         <div className="flex flex-wrap gap-2">
           <Link href="/" className="button button-outline">Lihat Website</Link>
+          <Link href="/admin/journal" className="button button-outline">Kelola Journal</Link>
           {process.env.POSTGRES_PRISMA_URL && <Link href="/admin/room" className="button button-outline">Kelola Kamar</Link>}
           <form action={async () => { "use server"; await signOut({ redirectTo: "/admin/login" }); }}>
             <button className="button button-outline" type="submit">Keluar</button>

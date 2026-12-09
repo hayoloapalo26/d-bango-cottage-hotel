@@ -4,19 +4,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IoArrowForward } from "react-icons/io5";
 import { PageHeading, SitePhoto } from "@/components/site-content";
-import { journalArticles, journalCategories } from "@/lib/journal";
+import { journalCategories } from "@/lib/journal";
+import { getJournalArticleBySlug } from "@/lib/journal-store";
 
 type RouteProps = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = journalArticles.find((entry) => entry.slug === slug);
+  const article = await getJournalArticleBySlug(slug);
   return article ? { title: article.title, description: article.summary } : {};
 }
 
 export default async function JournalArticlePage({ params }: RouteProps) {
   const { slug } = await params;
-  const article = journalArticles.find((entry) => entry.slug === slug);
+  const article = await getJournalArticleBySlug(slug);
   if (!article) notFound();
   const category = journalCategories.find((entry) => entry.slug === article.category);
   return (
