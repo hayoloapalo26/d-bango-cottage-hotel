@@ -1,29 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { IoMusicalNotes, IoVolumeMute } from "react-icons/io5";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { IoVolumeHigh, IoVolumeMute } from "react-icons/io5";
 
 // Peaceful Fmaj7 -> G6 -> Em7 -> Am7 progression (Hz)
 const CHORDS: number[][] = [
-  [174.61, 220.0, 261.63, 329.63], // Fmaj7
-  [196.0, 246.94, 293.66, 329.63], // G6
-  [164.81, 196.0, 246.94, 293.66], // Em7
-  [220.0, 261.63, 329.63, 392.0],  // Am7
+  [174.61, 220.0, 261.63, 329.63],
+  [196.0, 246.94, 293.66, 329.63],
+  [164.81, 196.0, 246.94, 293.66],
+  [220.0, 261.63, 329.63, 392.0],
 ];
 
 const MELODIES: number[][] = [
-  [523.25, 659.25, 587.33, 440.0], // C5 E5 D5 A4
-  [587.33, 659.25, 783.99, 659.25], // D5 E5 G5 E5
-  [493.88, 587.33, 659.25, 493.88], // B4 D5 E5 B4
-  [523.25, 659.25, 783.99, 880.0],  // C5 E5 G5 A5
+  [523.25, 659.25, 587.33, 440.0],
+  [587.33, 659.25, 783.99, 659.25],
+  [493.88, 587.33, 659.25, 493.88],
+  [523.25, 659.25, 783.99, 880.0],
 ];
 
 export default function AmbientAudio() {
   const [playing, setPlaying] = useState(false);
   const ctxRef = useRef<AudioContext | null>(null);
   const timerRef = useRef<number | null>(null);
+  const userMutedRef = useRef(false);
 
-  const stopAudio = () => {
+  const stopAudio = useCallback((byUser = false) => {
+    if (byUser) userMutedRef.current = true;
     if (timerRef.current !== null) {
       window.clearInterval(timerRef.current);
       timerRef.current = null;
@@ -33,26 +35,32 @@ export default function AmbientAudio() {
       ctxRef.current = null;
     }
     setPlaying(false);
-  };
+  }, []);
 
-  const startAudio = async () => {
+  const startAudio = useCallback(async (byUser = false) => {
+    if (byUser) userMutedRef.current = false;
+    if (ctxRef.current && ctxRef.current.state === "running") return;
+
     try {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext })
           .webkitAudioContext;
-      const ctx = new AudioCtx();
+      const ctx = ctxRef.current ?? new AudioCtx();
+      ctxRef.current = ctx;
+
       if (ctx.state === "suspended") {
         await ctx.resume();
       }
-      ctxRef.current = ctx;
+      if (ctx.state !== "running") return;
+
+      if (timerRef.current !== null) return;
 
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.001, ctx.currentTime);
       master.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + 1.2);
       master.connect(ctx.destination);
 
-      // Warm studio-style echo/reverb bus
       const delay = ctx.createDelay();
       delay.delayTime.value = 0.38;
       const feedback = ctx.createGain();
@@ -126,46 +134,65 @@ export default function AmbientAudio() {
       timerRef.current = window.setInterval(scheduleBar, 3600);
       setPlaying(true);
     } catch {
-      stopAudio();
+      // Autoplay blocked until first interaction
     }
-  };
+  }, []);
 
   useEffect(() => {
+    void startAudio(false);
+
+    const unlock = () => {
+      if (!userMutedRef.current) {
+        void startAudio(false);
+      }
+    };
+
+    window.addEventListener("pointerdown", unlock, { passive: true });
+    window.addEventListener("keydown", unlock, { passive: true });
+
     return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
       if (timerRef.current !== null) window.clearInterval(timerRef.current);
       if (ctxRef.current) void ctxRef.current.close();
     };
-  }, []);
+  }, [startAudio]);
 
   return (
     <button
       type="button"
       data-no-translate
-      onClick={() => void (playing ? stopAudio() : startAudio())}
+      data-playing={playing}
+      className="sound-bubble"
+      onClick={(e) => {
+        e.stopPropagation();
+        if (playing) {
+          stopAudio(true);
+        } else {
+          void startAudio(true);
+        }
+      }}
       aria-label={playing ? "Matikan musik" : "Putar musik"}
-      title={playing ? "Matikan musik latar" : "Putar musik instrumental tenang"}
+      title={playing ? "Matikan musik" : "Putar musik"}
       style={{
         position: "fixed",
         right: "24px",
-        bottom: "84px",
+        bottom: "24px",
         zIndex: 60,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "8px",
-        padding: "10px 16px",
-        borderRadius: "999px",
-        border: "1px solid #dac194",
+        width: "50px",
+        height: "50px",
+        borderRadius: "50%",
+        display: "grid",
+        placeItems: "center",
+        border: "1.5px solid #dac194",
         background: playing ? "#21392e" : "#fdfdf9",
         color: playing ? "#fdfdf9" : "#21392e",
-        boxShadow: "0 10px 26px rgba(22, 45, 36, 0.22)",
+        boxShadow: "0 10px 24px rgba(22, 45, 36, 0.25)",
         cursor: "pointer",
-        fontSize: "13px",
-        fontWeight: 650,
-        transition: "transform 0.22s ease, background-color 0.2s ease, color 0.2s ease",
+        transition: "background-color 0.2s ease, color 0.2s ease",
       }}
     >
-      {playing ? <IoMusicalNotes size={18} aria-hidden /> : <IoVolumeMute size={18} aria-hidden />}
-      <span>{playing ? "Musik: ON" : "Musik Alam"}</span>
+      {playing ? <IoVolumeHigh size={22} aria-hidden /> : <IoVolumeMute size={22} aria-hidden />}
     </button>
   );
 }
