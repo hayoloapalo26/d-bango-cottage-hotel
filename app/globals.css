@@ -379,3 +379,35 @@ body { background: var(--site-white); color: var(--site-ink); }
     filter: brightness(1.03);
   }
 }
+
+  /* Header, dropdown, wordmark, and hero controls hover motion */
+  .wordmark,
+  .wordmark img,
+  .nav-submenu a,
+  .nav-submenu button,
+  .hero-motion-toggle,
+  .hero-slide-selector {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .wordmark:hover img {
+    transform: scale(1.06);
+  }
+
+  .nav-trigger:hover {
+    transform: translateY(-1.5px);
+  }
+
+  .nav-submenu a:hover,
+  .nav-submenu button:hover {
+    transform: translateX(4px);
+  }
+
+  .hero-motion-toggle:hover,
+  .hero-slide-selector:hover {
+    transform: scale(1.08);
+  }
+}
