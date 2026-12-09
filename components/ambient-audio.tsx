@@ -1,7 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IoVolumeHigh, IoVolumeMute } from "react-icons/io5";
+import { IoMusicalNotes, IoVolumeMute } from "react-icons/io5";
+
+// Peaceful Fmaj7 -> G6 -> Em7 -> Am7 progression (Hz)
+const CHORDS: number[][] = [
+  [174.61, 220.0, 261.63, 329.63], // Fmaj7
+  [196.0, 246.94, 293.66, 329.63], // G6
+  [164.81, 196.0, 246.94, 293.66], // Em7
+  [220.0, 261.63, 329.63, 392.0],  // Am7
+];
+
+const MELODIES: number[][] = [
+  [523.25, 659.25, 587.33, 440.0], // C5 E5 D5 A4
+  [587.33, 659.25, 783.99, 659.25], // D5 E5 G5 E5
+  [493.88, 587.33, 659.25, 493.88], // B4 D5 E5 B4
+  [523.25, 659.25, 783.99, 880.0],  // C5 E5 G5 A5
+];
 
 export default function AmbientAudio() {
   const [playing, setPlaying] = useState(false);
@@ -34,71 +49,81 @@ export default function AmbientAudio() {
 
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.001, ctx.currentTime);
-      master.gain.exponentialRampToValueAtTime(0.45, ctx.currentTime + 1.5);
+      master.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + 1.2);
       master.connect(ctx.destination);
 
-      // 1. Gentle riverside water flow (filtered noise + slow LFO)
-      const bufferSize = ctx.sampleRate * 3;
-      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      let lastOut = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        output[i] = (lastOut + 0.02 * white) / 1.02;
-        lastOut = output[i];
-        output[i] *= 2.4;
-      }
+      // Warm studio-style echo/reverb bus
+      const delay = ctx.createDelay();
+      delay.delayTime.value = 0.38;
+      const feedback = ctx.createGain();
+      feedback.gain.value = 0.32;
+      const delayFilter = ctx.createBiquadFilter();
+      delayFilter.type = "lowpass";
+      delayFilter.frequency.value = 1400;
 
-      const riverNoise = ctx.createBufferSource();
-      riverNoise.buffer = noiseBuffer;
-      riverNoise.loop = true;
+      delay.connect(delayFilter);
+      delayFilter.connect(feedback);
+      feedback.connect(delay);
+      delayFilter.connect(master);
 
-      const riverFilter = ctx.createBiquadFilter();
-      riverFilter.type = "bandpass";
-      riverFilter.frequency.value = 420;
-      riverFilter.Q.value = 0.7;
+      const playPad = (freqs: number[], startTime: number, duration: number) => {
+        for (const freq of freqs) {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
 
-      const riverGain = ctx.createGain();
-      riverGain.gain.value = 0.28;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, startTime);
 
-      const lfo = ctx.createOscillator();
-      lfo.frequency.value = 0.12;
-      const lfoGain = ctx.createGain();
-      lfoGain.gain.value = 140;
-      lfo.connect(lfoGain);
-      lfoGain.connect(riverFilter.frequency);
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(520, startTime);
 
-      riverNoise.connect(riverFilter);
-      riverFilter.connect(riverGain);
-      riverGain.connect(master);
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.055, startTime + 1.1);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
-      riverNoise.start();
-      lfo.start();
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(master);
+          gain.connect(delay);
 
-      // 2. Peaceful pentatonic cottage chimes (C5, D5, E5, G5, A5)
-      const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-      const playChime = () => {
-        if (!ctxRef.current || ctxRef.current.state !== "running") return;
-        const now = ctx.currentTime;
-        const freq = notes[Math.floor(Math.random() * notes.length)];
-        const osc = ctx.createOscillator();
-        const chimeGain = ctx.createGain();
-
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-
-        chimeGain.gain.setValueAtTime(0.0001, now);
-        chimeGain.gain.exponentialRampToValueAtTime(0.09, now + 0.8);
-        chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 5.2);
-
-        osc.connect(chimeGain);
-        chimeGain.connect(master);
-        osc.start(now);
-        osc.stop(now + 5.4);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.1);
+        }
       };
 
-      playChime();
-      timerRef.current = window.setInterval(playChime, 4200);
+      const playPluck = (freq: number, startTime: number) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.09, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.9);
+
+        osc.connect(gain);
+        gain.connect(master);
+        gain.connect(delay);
+
+        osc.start(startTime);
+        osc.stop(startTime + 2.0);
+      };
+
+      let step = 0;
+      const scheduleBar = () => {
+        if (!ctxRef.current || ctxRef.current.state !== "running") return;
+        const barIdx = step % CHORDS.length;
+        const now = ctx.currentTime;
+        playPad(CHORDS[barIdx], now, 3.8);
+        MELODIES[barIdx].forEach((note, idx) => {
+          playPluck(note, now + idx * 0.9);
+        });
+        step++;
+      };
+
+      scheduleBar();
+      timerRef.current = window.setInterval(scheduleBar, 3600);
       setPlaying(true);
     } catch {
       stopAudio();
@@ -117,8 +142,8 @@ export default function AmbientAudio() {
       type="button"
       data-no-translate
       onClick={() => void (playing ? stopAudio() : startAudio())}
-      aria-label={playing ? "Matikan musik alam" : "Putar musik alam"}
-      title={playing ? "Matikan suara alam" : "Putar suara alam & sungai"}
+      aria-label={playing ? "Matikan musik" : "Putar musik"}
+      title={playing ? "Matikan musik latar" : "Putar musik instrumental tenang"}
       style={{
         position: "fixed",
         right: "24px",
@@ -139,8 +164,8 @@ export default function AmbientAudio() {
         transition: "transform 0.22s ease, background-color 0.2s ease, color 0.2s ease",
       }}
     >
-      {playing ? <IoVolumeHigh size={18} aria-hidden /> : <IoVolumeMute size={18} aria-hidden />}
-      <span>{playing ? "Suara Alam: ON" : "Suara Alam"}</span>
+      {playing ? <IoMusicalNotes size={18} aria-hidden /> : <IoVolumeMute size={18} aria-hidden />}
+      <span>{playing ? "Musik: ON" : "Musik Alam"}</span>
     </button>
   );
 }
