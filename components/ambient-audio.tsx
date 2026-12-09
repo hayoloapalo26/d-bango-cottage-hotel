@@ -19,7 +19,7 @@ const MELODIES: number[][] = [
 ];
 
 export default function AmbientAudio() {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const ctxRef = useRef<AudioContext | null>(null);
   const timerRef = useRef<number | null>(null);
   const userMutedRef = useRef(false);
@@ -151,12 +151,14 @@ export default function AmbientAudio() {
     window.addEventListener("touchstart", unlock, { passive: true, capture: true });
     window.addEventListener("click", unlock, { passive: true, capture: true });
     window.addEventListener("keydown", unlock, { passive: true, capture: true });
+    window.addEventListener("wheel", unlock, { passive: true, capture: true });
 
     return () => {
       window.removeEventListener("pointerdown", unlock, { capture: true });
       window.removeEventListener("touchstart", unlock, { capture: true });
       window.removeEventListener("click", unlock, { capture: true });
       window.removeEventListener("keydown", unlock, { capture: true });
+      window.removeEventListener("wheel", unlock, { capture: true });
       if (timerRef.current !== null) window.clearInterval(timerRef.current);
       if (ctxRef.current) void ctxRef.current.close();
     };
