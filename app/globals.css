@@ -306,3 +306,76 @@ body { background: var(--site-white); color: var(--site-ink); }
 @media (prefers-reduced-motion: reduce) {
   .button, .card-image-link img { transition: none; }
 }
+
+/* Interactive cursor & hover animations */
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .header-cta {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .button:hover,
+  .header-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(22, 45, 36, 0.18);
+  }
+
+  .button:active,
+  .header-cta:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .button svg,
+  .text-link svg,
+  .home-utilities a svg:last-child {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .button:hover svg,
+  .text-link:hover svg,
+  .home-utilities a:hover svg:last-child {
+    transform: translateX(3px);
+  }
+
+  .text-link,
+  .footer-links a,
+  .nav-trigger {
+    transition: color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  }
+
+  .text-link:hover,
+  .footer-links a:hover {
+    transform: translateX(2px);
+  }
+
+  .content-card,
+  .home-utilities a {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease;
+  }
+
+  .content-card:hover,
+  .home-utilities a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(22, 45, 36, 0.12);
+  }
+
+  .content-card img,
+  .site-photo img,
+  .card-media img {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    will-change: transform;
+  }
+
+  .content-card:hover img,
+  .site-photo:hover img,
+  .card-media:hover img {
+    transform: scale(1.045);
+    filter: brightness(1.03);
+  }
+}
