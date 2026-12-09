@@ -7,6 +7,7 @@ import { explore, stay } from "@/lib/catalog";
 import { journalCategories } from "@/lib/journal";
 import { getAllJournalArticles } from "@/lib/journal-store";
 import JournalSlideshow from "@/components/journal-slideshow";
+import StaySlideshow from "@/components/stay-slideshow";
 
 export default async function Home() {
   const riverTour = explore[0];
@@ -33,9 +34,7 @@ export default async function Home() {
             </div>
             <Link href="/room" className="text-link"><CmsText value={"Lihat semua akomodasi"} /> <IoArrowForward aria-hidden /></Link>
           </div>
-          <div className="card-grid">
-            {stay.map((item) => <ContentCard key={item.slug} {...item} href={`/room/${item.slug}`} />)}
-          </div>
+          <StaySlideshow items={stay} />
         </div>
       </section>
 
