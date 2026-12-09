@@ -410,4 +410,3 @@ body { background: var(--site-white); color: var(--site-ink); }
   .hero-slide-selector:hover {
     transform: scale(1.08);
   }
-}
