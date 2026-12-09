@@ -410,3 +410,24 @@ body { background: var(--site-white); color: var(--site-ink); }
   .hero-slide-selector:hover {
     transform: scale(1.08);
   }
+
+@keyframes journal-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.journal-marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: journal-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.journal-marquee-wrap:hover .journal-marquee-track {
+  animation-play-state: paused;
+}
