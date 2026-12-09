@@ -1,5 +1,7 @@
-import { journalArticles, journalCategories, type JournalArticle } from "@/lib/journal";
+import { journalArticles, journalCategories } from "@/lib/journal";
 import { getContent, readContent, writeContent } from "@/lib/cms-store";
+
+export type JournalArticle = (typeof journalArticles)[number];
 
 export interface ManagedJournalArticle extends JournalArticle {
   pinned?: boolean;

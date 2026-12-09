@@ -10,8 +10,8 @@ import {
   isValidCategory,
   saveCustomArticles,
   savePinnedSlugs,
+  type JournalArticle,
 } from "@/lib/journal-store";
-import type { JournalArticle } from "@/lib/journal";
 
 async function requireAdmin() {
   const session = await auth();
